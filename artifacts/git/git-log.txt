@@ -1,0 +1,7 @@
+﻿* aec8427 (HEAD -> feature/finding-lifecycle) fix(target): add security headers and harden session cookie
+* b72f40c docs: add readme experiment report review log and fingerprint notes
+* 5f95d43 test: add 46 pytest cases for scope parsing dedup workflow and fix
+* 90aa734 feat(scan): add zap driver import compare review and redaction scripts
+* 8e95cd1 feat(platform): add scope gate parser fingerprint repository and workflow
+* 21b8852 feat(target): add local authorized target app with baseline config
+* c151d45 chore: initialize project scaffold with authorized scope

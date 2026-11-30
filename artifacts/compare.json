@@ -1,0 +1,117 @@
+{
+  "compare": {
+    "before_batch_id": 1,
+    "after_batch_id": 2,
+    "new": [],
+    "closed": [
+      {
+        "fingerprint": "0421745f6021469f7759d31281017807",
+        "name": "Cookie without SameSite Attribute",
+        "risk": "Low"
+      },
+      {
+        "fingerprint": "5c85f6e3c8542a0108243081d4c6ebbf",
+        "name": "Missing Anti-clickjacking Header",
+        "risk": "Medium"
+      },
+      {
+        "fingerprint": "5d67fff1862e1a2c3effc8e85d4b2cd8",
+        "name": "Content Security Policy (CSP) Header Not Set",
+        "risk": "Medium"
+      },
+      {
+        "fingerprint": "64d8b8e4712a91884dafcb53274fc734",
+        "name": "X-Content-Type-Options Header Missing",
+        "risk": "Low"
+      },
+      {
+        "fingerprint": "6e91de05cb698f21bcf6953fc730714d",
+        "name": "X-Content-Type-Options Header Missing",
+        "risk": "Low"
+      },
+      {
+        "fingerprint": "90f4b2091bf79fd3c642dbddd35b3128",
+        "name": "Content Security Policy (CSP) Header Not Set",
+        "risk": "Medium"
+      },
+      {
+        "fingerprint": "a22cad3f92369efef2f5d1c7904e9cee",
+        "name": "Missing Anti-clickjacking Header",
+        "risk": "Medium"
+      },
+      {
+        "fingerprint": "aba13712de68740d7c3f4c6264f1956d",
+        "name": "Cookie No HttpOnly Flag",
+        "risk": "Low"
+      },
+      {
+        "fingerprint": "b6e2ff415cd6d82264f88e158275eda8",
+        "name": "Missing Anti-clickjacking Header",
+        "risk": "Medium"
+      },
+      {
+        "fingerprint": "cb771d9c53f740092aa91e38854ffec5",
+        "name": "Content Security Policy (CSP) Header Not Set",
+        "risk": "Medium"
+      },
+      {
+        "fingerprint": "d3a031377e4469107289e677e59e9340",
+        "name": "X-Content-Type-Options Header Missing",
+        "risk": "Low"
+      },
+      {
+        "fingerprint": "e43b27f86ce6e82a2ed56ffec41311a3",
+        "name": "X-Content-Type-Options Header Missing",
+        "risk": "Low"
+      }
+    ],
+    "unchanged": [
+      {
+        "fingerprint": "11a2286f9b9140b037036b2084c0a378",
+        "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+        "risk": "Low"
+      },
+      {
+        "fingerprint": "2a8a1d1951f98603e6d01f662e9a4584",
+        "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+        "risk": "Low"
+      },
+      {
+        "fingerprint": "8d9d4d17a3f24f36dbf98aaa7390a422",
+        "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+        "risk": "Low"
+      },
+      {
+        "fingerprint": "9a3dbdd1b86e149be9ab6c391e8cf71e",
+        "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+        "risk": "Low"
+      },
+      {
+        "fingerprint": "f58ebb1d8159b4432492afae5a664eed",
+        "name": "Session Management Response Identified",
+        "risk": "Informational"
+      }
+    ],
+    "risk_changed": [],
+    "summary": {
+      "new": 0,
+      "closed": 12,
+      "unchanged": 5,
+      "risk_changed": 0,
+      "before_total": 17,
+      "after_total": 5
+    }
+  },
+  "stats": {
+    "total": 17,
+    "by_risk": {
+      "Informational": 1,
+      "Low": 10,
+      "Medium": 6
+    },
+    "by_status": {
+      "New": 17
+    },
+    "reviews": 0
+  }
+}
