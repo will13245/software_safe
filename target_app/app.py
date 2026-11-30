@@ -1,16 +1,17 @@
-"""本地授权测试目标应用（实验7 被测系统）——基线版本。
+"""本地授权测试目标应用（实验7 被测系统）。
 
 安全声明
 --------
 - 仅绑定 127.0.0.1，仅用于本课程实验的被动安全检测；
 - 页面中的业务数据全部为虚构演示数据，不含真实个人信息；
-- 基线版本**故意缺少安全响应头且 Cookie 未加固**，用于验证
-  "扫描 → 复核 → 修复 → 复扫" 闭环；请勿部署到公网或生产环境。
+- 基线缺陷已按复扫证据修复（安全响应头、Cookie 加固、输出转义）；
+  请勿部署到公网或生产环境。
 """
 
 from __future__ import annotations
 
 import datetime
+from html import escape
 
 from flask import Flask, jsonify, make_response, request
 
@@ -23,10 +24,23 @@ ITEMS = [
     {"id": 3, "name": "USB 分线器", "stock": 0},
 ]
 
+# 修复项：补齐安全响应头（对应 ZAP 规则 10038 / 10020 / 10021）
+SECURITY_HEADERS = {
+    "Content-Security-Policy": (
+        "default-src 'self'; script-src 'self'; style-src 'self'; "
+        "img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    ),
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "geolocation=(), camera=(), microphone=()",
+}
+
 
 @app.after_request
-def baseline_headers(response):
-    """基线版本：只加标识头，不设置任何安全响应头。"""
+def apply_security_headers(response):
+    for name, value in SECURITY_HEADERS.items():
+        response.headers[name] = value
     response.headers["X-Lab-Target"] = "software_safe"
     return response
 
@@ -51,15 +65,25 @@ def index():
 @app.get("/search")
 def search():
     keyword = request.args.get("q", "")
-    # 基线版本：直接拼接用户输入（本实验只做被动扫描，不据此宣称 XSS 结论）
-    return f"<h1>搜索结果</h1><p>关键词：{keyword}</p><p><a href='/'>返回首页</a></p>"
+    # 修复项：输出编码，用户输入不再作为 HTML 直接拼接
+    return (
+        f"<h1>搜索结果</h1><p>关键词：{escape(keyword)}</p>"
+        "<p><a href='/'>返回首页</a></p>"
+    )
 
 
 @app.get("/login")
 def login():
     response = make_response("<p>已下发演示会话，<a href='/'>返回首页</a></p>")
-    # 基线版本：Cookie 未设置 HttpOnly / SameSite / Secure
-    response.set_cookie("sid", "demo-session-0001")
+    # 修复项：Cookie 加固（HttpOnly + SameSite；本实验走 HTTP，故未开启 Secure）
+    response.set_cookie(
+        "sid",
+        "demo-session-0001",
+        httponly=True,
+        samesite="Lax",
+        secure=False,
+        max_age=3600,
+    )
     return response
 
 
