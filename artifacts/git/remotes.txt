@@ -1,0 +1,4 @@
+﻿origin	https://github.com/will13245/software_safe.git (fetch)
+origin	https://github.com/will13245/software_safe.git (push)
+upstream	https://github.com/zaproxy/zaproxy.git (fetch)
+upstream	https://github.com/zaproxy/zaproxy.git (push)

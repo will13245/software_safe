@@ -1,0 +1,22 @@
+[
+  {
+    "file": "zap-after.html",
+    "replacements": 1,
+    "output": "zap-after.redacted.html"
+  },
+  {
+    "file": "zap-after.json",
+    "replacements": 2,
+    "output": "zap-after.redacted.json"
+  },
+  {
+    "file": "zap-before.html",
+    "replacements": 3,
+    "output": "zap-before.redacted.html"
+  },
+  {
+    "file": "zap-before.json",
+    "replacements": 8,
+    "output": "zap-before.redacted.json"
+  }
+]

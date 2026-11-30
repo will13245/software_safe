@@ -1,0 +1,58 @@
+[
+  {
+    "plugin_id": "10038",
+    "path": "/",
+    "verdict": "True Positive",
+    "status": "Confirmed",
+    "owner": "self",
+    "reason": "响应中确实没有 Content-Security-Policy，浏览器无法据此限制脚本来源；已通过补充 CSP 修复，复扫后该规则不再出现。"
+  },
+  {
+    "plugin_id": "10020",
+    "path": "/",
+    "verdict": "True Positive",
+    "status": "Confirmed",
+    "owner": "self",
+    "reason": "缺少 X-Frame-Options / frame-ancestors，页面可被第三方 iframe 嵌套，存在点击劫持风险；已补充 X-Frame-Options: DENY 与 frame-ancestors 'none'。"
+  },
+  {
+    "plugin_id": "10021",
+    "path": "/",
+    "verdict": "True Positive",
+    "status": "Confirmed",
+    "owner": "self",
+    "reason": "缺少 X-Content-Type-Options: nosniff，旧浏览器可能按内容嗅探 MIME 类型；已补充该响应头。"
+  },
+  {
+    "plugin_id": "10010",
+    "path": "/login",
+    "verdict": "True Positive",
+    "status": "Confirmed",
+    "owner": "self",
+    "reason": "会话 Cookie sid 未设置 HttpOnly，页面脚本可读取；已改为 HttpOnly + SameSite=Lax。"
+  },
+  {
+    "plugin_id": "10054",
+    "path": "/login",
+    "verdict": "True Positive",
+    "status": "Confirmed",
+    "owner": "self",
+    "reason": "Cookie 缺少 SameSite 属性，跨站请求可能自动携带；已设置 SameSite=Lax。"
+  },
+  {
+    "plugin_id": "10036",
+    "path": "/",
+    "verdict": "Accepted Risk",
+    "status": "Accepted Risk",
+    "owner": "self",
+    "reason": "Server 头由 Werkzeug 开发服务器自动添加，暴露了服务端软件与版本。本实验目标仅绑定 127.0.0.1 且不对外提供服务，暂时接受该风险；生产部署应置于反向代理后统一隐藏 Server 头。"
+  },
+  {
+    "plugin_id": "10112",
+    "path": "/login",
+    "verdict": "False Positive",
+    "status": "False Positive",
+    "owner": "self",
+    "reason": "该规则为信息性识别（Session Management Response Identified），仅提示响应中出现了会话管理特征，本身不是缺陷；降级为误报处理，但保留记录以便追溯。"
+  }
+]
